@@ -1,0 +1,45 @@
+[build-system]
+requires = ["flit_core >=3.11,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "embedding_evaluation"
+authors = [{name = "Edis Hasaj", email = "edishasaj01@gmail.com"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version", "description"]
+dependencies = [
+    "openai",
+    "ollama",
+    "beir",
+    "langchain",
+    "langchain-community",
+    "spacy",
+    "tiktoken",
+    "hu_core_news_lg@https://huggingface.co/huspacy/hu_core_news_lg/resolve/main/hu_core_news_lg-any-py3-none-any.whl",
+    "elasticsearch",
+    "faiss-cpu",
+    "einops",
+    "semchunk",
+    "protobuf"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pylint",
+    "pyright",
+    "ruff"
+]
+
+[project.urls]
+Home = "https://www.github.com/edisnord"
+
+[project.scripts]
+embedding-eval-bm25 = "embedding_evaluation.bm25_retrieval:main"
+embedding-eval-dense = "embedding_evaluation.dense_evaluation:main"
+embedding-eval-dense-hyde = "embedding_evaluation.dense_evaluation_hyde:main"
+embedding-eval-generate-cached-hyde = "embedding_evaluation.generate_cached_hyde:main"
+embedding-eval = "embedding_evaluation.retrieval_eval:main"
+embedding-eval-bm25-hyde = "embedding_evaluation.bm25_hyde_milqa:main"
+embedding-eval-transform-mta = "embedding_evaluation.MTA_dataset:main"
